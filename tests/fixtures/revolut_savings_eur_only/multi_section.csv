@@ -1,0 +1,9 @@
+Date,Description,"Value, USD","Value, EUR",FX Rate,Price per share,Quantity of shares
+"Apr 7, 2026, 1:12:31 PM",BUY USD Class R IE000TEST0002,100.00,85.00,0.85,1.00,100.00
+"Apr 8, 2026, 2:22:14 AM",Interest PAID USD Class R IE000TEST0002,0.0115,0.0098,0.85,,
+Date,Description,"Value, GBP","Value, EUR",FX Rate,Price per share,Quantity of shares
+"Mar 3, 2025, 12:48:49 PM",BUY GBP Class R IE000TEST0003,50.00,60.00,1.20,1.00,50.00
+"Mar 4, 2025, 12:48:49 PM",Interest PAID Class R GBP IE000TEST0003,0.10,0.12,1.20,,
+Date,Description,"Value, EUR",Price per share,Quantity of shares
+"Apr 10, 2026, 2:05:53 AM",Interest PAID EUR Class R IE000TEST0004,0.72,,
+"Apr 11, 2026, 2:05:53 AM",BUY EUR Class R IE000TEST0004,20.00,1.00,20.00

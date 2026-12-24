@@ -16,6 +16,7 @@
   "class.crypto": "Crypto",
   "class.savings": "Ahorro",
   "class.realestate": "Inmuebles",
+  "class.all": "Todos",
   "summary.portfolio_value": "Valor de la cartera",
   "summary.total_invested": "Total invertido",
   "summary.absolute_gain": "Ganancia absoluta",

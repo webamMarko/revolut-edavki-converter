@@ -1,0 +1,7 @@
+Date,Description,"Value, EUR",Price per share,Quantity of shares
+"Nov 1, 2023, 12:44:43 PM",BUY EUR Class R IE000TEST0001,"1,000.00",1.00,"1,000.00"
+"Nov 2, 2023, 9:29:41 AM",Service Fee Charged EUR Class IE000TEST0001,-0.05,,
+"Nov 2, 2023, 9:29:41 AM",Interest PAID EUR Class R IE000TEST0001,0.72,,
+"Nov 3, 2023, 9:30:00 AM",Interest Reinvested Class R EUR IE000TEST0001,-0.67,,
+"Nov 3, 2023, 9:30:00 AM",BUY EUR Class R IE000TEST0001,0.67,1.00,0.67
+"Dec 5, 2023, 3:00:00 PM",SELL EUR Class R IE000TEST0001,-250.00,1.00,250.00

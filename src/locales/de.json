@@ -16,6 +16,7 @@
   "class.crypto": "Krypto",
   "class.savings": "Sparen",
   "class.realestate": "Immobilien",
+  "class.all": "Alle",
   "summary.portfolio_value": "Portfoliowert",
   "summary.total_invested": "Gesamt investiert",
   "summary.absolute_gain": "Absoluter Gewinn",
