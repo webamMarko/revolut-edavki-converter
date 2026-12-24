@@ -229,3 +229,9 @@ python -m pytest tests/e2e/test_mobile_report.py -v
 ## Disclaimer
 
 This tool is provided for convenience and may require adjustments for your specific situation. Always verify generated XML against eDavki requirements before submission. Consult a tax professional if needed.
+
+## Deployment safety (SAA-1200)
+
+- Deploy only via `./scripts/deploy.sh` (prod dir: `/home/homeassistant/revolut-edavki-converter`).
+- `docker-compose.yml` requires `PORTFOLIO_DATA_DIR` (set only in the prod `.env`); running compose from a dev checkout fails by design.
+- `scripts/check-deploy-mount.sh` runs at the end of `deploy.sh` and fails the deploy if the container's `/data` mount is not the prod data dir.

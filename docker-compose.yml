@@ -1,9 +1,13 @@
+# PROD compose. Only valid from /home/homeassistant/revolut-edavki-converter
+# (where .env defines PORTFOLIO_DATA_DIR). A dev checkout has no such var,
+# so `docker compose up` there fails instead of mounting stale dev data (SAA-1199/1200).
+name: revolut-edavki-prod
 services:
   portfolio:
     build: .
     ports:
       - "8081:8081"
     volumes:
-      - ./data:/data
+      - ${PORTFOLIO_DATA_DIR:?PORTFOLIO_DATA_DIR unset - prod compose must run from the prod dir only}:/data
     env_file: .env
     restart: unless-stopped

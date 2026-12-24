@@ -117,6 +117,9 @@ $SSH "${REMOTE_USER}@${REMOTE_HOST}" "
   ${SUDO} docker build -t ${IMAGE_NAME} . 2>&1
 "
 
+echo "==> Ensuring PORTFOLIO_DATA_DIR in server .env..."
+$SSH "${REMOTE_USER}@${REMOTE_HOST}" "grep -q '^PORTFOLIO_DATA_DIR=' ${REMOTE_DIR}/.env || echo 'PORTFOLIO_DATA_DIR=${REMOTE_DIR}/data' >> ${REMOTE_DIR}/.env"
+
 echo "==> Restarting container..."
 $SSH "${REMOTE_USER}@${REMOTE_HOST}" "
   ${SUDO} docker rm -f ${CONTAINER_NAME} 2>/dev/null || true
@@ -131,6 +134,12 @@ $SSH "${REMOTE_USER}@${REMOTE_HOST}" "
 
 echo "==> Verifying container is running..."
 $SSH "${REMOTE_USER}@${REMOTE_HOST}" "${SUDO} docker ps --filter name=${CONTAINER_NAME} --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'"
+
+echo "==> Verifying /data mount is the prod dir (guard)..."
+$SCP "${LOCAL_DIR}/scripts/check-deploy-mount.sh" "${REMOTE_USER}@${REMOTE_HOST}:/tmp/check-deploy-mount.sh"
+$SSH "${REMOTE_USER}@${REMOTE_HOST}" "
+  PROD_DATA_DIR=${REMOTE_DIR}/data DOCKER_CMD='sudo docker' bash /tmp/check-deploy-mount.sh ${CONTAINER_NAME}
+" || { echo "DEPLOY FAILED: mount guard tripped" >&2; exit 1; }
 
 echo ""
 echo "Done. App is live at http://${REMOTE_HOST}:8081"
