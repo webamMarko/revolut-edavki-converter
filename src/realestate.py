@@ -20,6 +20,12 @@ import pandas as pd
 import requests
 
 JGP_API = "https://ipi.eprostor.gov.si/jgp-service-api"
+# eprostor.gov.si answers 407 to default library User-Agents (python-requests, curl);
+# a browser-style UA is accepted.
+_JGP_HEADERS = {
+    "Accept": "application/json",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+}
 
 # displayCompositeProductId for per-municipality ETN download (group 131)
 ETN_MUNI_DCPID = 323
@@ -59,7 +65,7 @@ def _get_municipalities() -> list[dict]:
     global _muni_cache
     if _muni_cache is None:
         r = requests.get(JGP_API + "/municipalities", timeout=15,
-                         headers={"Accept": "application/json"})
+                         headers=_JGP_HEADERS)
         r.raise_for_status()
         _muni_cache = r.json()
     return _muni_cache
@@ -91,7 +97,7 @@ def _download_etn_zip(muni_sifra: str, year: int) -> bytes | None:
         r = requests.get(
             f"{JGP_API}/display-views/groups/{ETN_MUNI_GROUP}/composite-products/{ETN_MUNI_DCPID}/file",
             params={"filterParam": "OBCINE", "filterValue": muni_sifra, "filterYear": str(year)},
-            timeout=15, headers={"Accept": "application/json"},
+            timeout=15, headers=_JGP_HEADERS,
         )
         if r.status_code != 200:
             return None
@@ -100,7 +106,7 @@ def _download_etn_zip(muni_sifra: str, year: int) -> bytes | None:
             return None
 
         # Step 2: download the ZIP
-        r2 = requests.get(signed_url, timeout=120)
+        r2 = requests.get(signed_url, timeout=120, headers=_JGP_HEADERS)
         if r2.status_code != 200:
             return None
         return r2.content
