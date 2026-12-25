@@ -247,10 +247,11 @@ class TestCRUD:
             "SELECT * FROM transaction_audit WHERE transaction_id = ? AND action = 'update'",
             (row['id'],)
         ).fetchall()
-        assert len(audits) == 1
-        assert audits[0]['field_name'] == 'quantity'
-        assert audits[0]['old_value'] == '10.0'
-        assert audits[0]['new_value'] == '20.0'
+        # quantity change also recomputes total_amount (SAA-1094): one row per changed field
+        by_field = {a['field_name']: a for a in audits}
+        assert set(by_field) == {'quantity', 'total_amount'}
+        assert by_field['quantity']['old_value'] == '10.0'
+        assert by_field['quantity']['new_value'] == '20.0'
 
     def test_update_no_change_no_audit(self, conn):
         clean = self._make_clean()

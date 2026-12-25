@@ -51,27 +51,26 @@ def compute_data_hash(conn: sqlite3.Connection,
 
     # Real estate properties are excluded from the transactions query above, so
     # adding/editing/deleting one wouldn't otherwise change tx_count/last_tx_date,
-    # leaving the cached report (and its ETag) stale.
+    # leaving the cached report (and its ETag) stale. Hash the row contents rather
+    # than a second-resolution updated_at, which misses changes made within the
+    # same second as the previous one.
     try:
         if portfolio_id:
-            re_row = conn.execute(
-                "SELECT COUNT(*), MAX(COALESCE(updated_at, created_at, '')) "
-                "FROM real_estate_properties WHERE portfolio_id = ?",
+            re_rows = conn.execute(
+                "SELECT * FROM real_estate_properties WHERE portfolio_id = ? ORDER BY id",
                 (portfolio_id,)
-            ).fetchone()
+            ).fetchall()
         else:
-            re_row = conn.execute(
-                "SELECT COUNT(*), MAX(COALESCE(updated_at, created_at, '')) "
-                "FROM real_estate_properties"
-            ).fetchone()
+            re_rows = conn.execute(
+                "SELECT * FROM real_estate_properties ORDER BY id"
+            ).fetchall()
     except sqlite3.OperationalError:
-        re_row = (0, "")
-    re_count = re_row[0] or 0
-    last_re_change = re_row[1] or ""
+        re_rows = []
+    re_digest = hashlib.sha256(repr([tuple(r) for r in re_rows]).encode()).hexdigest() if re_rows else ""
 
     # Include portfolio_id in hash so different portfolios have different cache keys
     portfolio_key = f"|portfolio={portfolio_id}" if portfolio_id else ""
-    payload = f"{tx_count}|{last_tx_date}|{last_sync_date}|{last_fx_date}|{re_count}|{last_re_change}{portfolio_key}"
+    payload = f"{tx_count}|{last_tx_date}|{last_sync_date}|{last_fx_date}|{len(re_rows)}|{re_digest}{portfolio_key}"
     return hashlib.sha256(payload.encode()).hexdigest()
 
 

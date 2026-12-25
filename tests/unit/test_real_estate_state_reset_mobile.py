@@ -7,6 +7,7 @@ Spec (from SAA-327 spec, Task 5):
 - Chart scales responsively (responsive:true, width follows container)
 - Property table has horizontal scroll on mobile
 """
+import re
 import unittest
 from pathlib import Path
 
@@ -338,16 +339,14 @@ class TestChartResponsive(unittest.TestCase):
     def test_chart_wrap_height_reduced_on_mobile(self):
         """Test 4d: .chart-wrap has a smaller height inside the @media (max-width: 768px) block."""
         css = _css()
-        media_idx = css.find("max-width: 768px")
-        self.assertGreater(media_idx, -1)
-        # Search subsequent mobile block for chart-wrap height override
-        snippet = css[media_idx:media_idx + 2000]
-        self.assertIn("chart-wrap", snippet,
-            ".chart-wrap must be overridden inside the @media (max-width: 768px) block")
-        idx_in_snippet = snippet.find("chart-wrap")
-        local = snippet[idx_in_snippet:idx_in_snippet + 100]
-        self.assertIn("height", local,
-            ".chart-wrap must have a height override on mobile so the chart is shorter")
+        media_idxs = [m.start() for m in re.finditer(r"max-width:\s*768px", css)]
+        self.assertTrue(media_idxs, "no @media (max-width: 768px) block found")
+        found = any(
+            re.search(r"\.chart-wrap\s*\{[^}]*height", css[i:i + 2000])
+            for i in media_idxs
+        )
+        self.assertTrue(found,
+            ".chart-wrap must have a height override inside an @media (max-width: 768px) block")
 
     def test_chart_canvas_inside_chart_wrap(self):
         """Test 4e: reChart canvas is inside a .chart-wrap div in the HTML."""
