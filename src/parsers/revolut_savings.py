@@ -83,6 +83,10 @@ class RevolutSavingsAdapter(CsvAdapter):
         ("interest withdrawn", "INTEREST WITHDRAWN"),
         ("interest paid", "INTEREST PAID"),
         ("interest earned", "INTEREST PAID"),
+        # Newer Revolut exports renamed "Interest" to "Return".
+        ("return reinvested", "INTEREST REINVESTED"),
+        ("return withdrawn", "INTEREST WITHDRAWN"),
+        ("return paid", "INTEREST PAID"),
         ("service fee", "SERVICE FEE"),
     ]
 

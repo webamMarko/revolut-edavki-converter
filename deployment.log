@@ -1,0 +1,197 @@
+#1 [portfolio internal] load build definition from Dockerfile
+#1 transferring dockerfile: 283B done
+#1 DONE 0.1s
+
+#2 [portfolio internal] load .dockerignore
+#2 transferring context: 2B done
+#2 DONE 0.1s
+
+#3 [portfolio internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 1.5s
+
+#4 [portfolio internal] load build context
+#4 transferring context: 3.52MB 0.1s done
+#4 DONE 0.1s
+
+#5 [portfolio 1/5] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.1s
+#5 sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a 0B / 1.29MB 0.1s
+#5 sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 0B / 11.92MB 0.1s
+#5 sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 10.37kB / 10.37kB done
+#5 sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d 1.75kB / 1.75kB done
+#5 sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598 5.66kB / 5.66kB done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 11.53MB / 29.84MB 0.4s
+#5 sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a 1.29MB / 1.29MB 0.2s done
+#5 sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 4.19MB / 11.92MB 0.4s
+#5 sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde 248B / 248B 0.4s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 18.94MB / 29.84MB 0.5s
+#5 sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 11.53MB / 11.92MB 0.5s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.6s
+#5 sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 11.92MB / 11.92MB 0.6s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.7s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 1.0s done
+#5 extracting sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a
+#5 extracting sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a 0.2s done
+#5 extracting sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593
+#5 extracting sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593 0.6s done
+#5 extracting sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde done
+#5 DONE 2.8s
+
+#6 [portfolio 2/5] WORKDIR /app
+#6 DONE 0.6s
+
+#7 [portfolio 3/5] COPY requirements.txt .
+#7 DONE 0.0s
+
+#8 [portfolio 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 2.465 Collecting pandas>=2.0.0 (from -r requirements.txt (line 1))
+#8 2.586   Downloading pandas-3.1.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#8 2.680 Collecting openpyxl>=3.1.0 (from -r requirements.txt (line 2))
+#8 2.705   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#8 3.063 Collecting lxml>=4.9.0 (from -r requirements.txt (line 3))
+#8 3.087   Downloading lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+#8 3.142 Collecting yfinance>=0.2.30 (from -r requirements.txt (line 4))
+#8 3.168   Downloading yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+#8 3.216 Collecting tabulate>=0.9.0 (from -r requirements.txt (line 5))
+#8 3.248   Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+#8 3.483 Collecting matplotlib>=3.7.0 (from -r requirements.txt (line 6))
+#8 3.577   Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+#8 3.676 Collecting jinja2>=3.1.0 (from -r requirements.txt (line 7))
+#8 3.704   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 3.775 Collecting resend>=2.0.0 (from -r requirements.txt (line 8))
+#8 3.803   Downloading resend-2.56.3-py3-none-any.whl.metadata (4.5 kB)
+#8 3.965 Collecting reportlab>=4.0 (from -r requirements.txt (line 9))
+#8 3.988   Downloading reportlab-5.1.3-py3-none-any.whl.metadata (1.7 kB)
+#8 4.039 Collecting python-multipart>=0.0.9 (from -r requirements.txt (line 10))
+#8 4.066   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#8 4.201 Collecting stripe>=5.0.0 (from -r requirements.txt (line 11))
+#8 4.225   Downloading stripe-17.1.0-py3-none-any.whl.metadata (22 kB)
+#8 4.270 Collecting requests>=2.31.0 (from -r requirements.txt (line 12))
+#8 4.294   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#8 4.584 Collecting numpy>=2.0.2 (from pandas>=2.0.0->-r requirements.txt (line 1))
+#8 4.609   Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#8 4.643 Collecting python-dateutil>=2.9.0 (from pandas>=2.0.0->-r requirements.txt (line 1))
+#8 4.668   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#8 4.707 Collecting et-xmlfile (from openpyxl>=3.1.0->-r requirements.txt (line 2))
+#8 4.735   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#8 4.782 Collecting beautifulsoup4>=4.11.1 (from yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 4.805   Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+#8 4.945 Collecting curl_cffi>=0.17 (from yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 4.968   Downloading curl_cffi-0.17.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+#8 5.028 Collecting peewee>=3.16.2 (from yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 5.053   Downloading peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+#8 5.104 Collecting platformdirs>=2.0.0 (from yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 5.127   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+#8 5.353 Collecting protobuf>=3.19.0 (from yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 5.377   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+#8 5.461 Collecting pytz>=2022.5 (from yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 5.484   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#8 5.691 Collecting websockets>=13.0 (from yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 5.715   Downloading websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#8 5.818 Collecting contourpy>=1.0.1 (from matplotlib>=3.7.0->-r requirements.txt (line 6))
+#8 5.843   Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#8 5.889 Collecting cycler>=0.10 (from matplotlib>=3.7.0->-r requirements.txt (line 6))
+#8 5.918   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+#8 6.178 Collecting fonttools>=4.28.2 (from matplotlib>=3.7.0->-r requirements.txt (line 6))
+#8 6.205   Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+#8 6.378 Collecting kiwisolver>=1.3.1 (from matplotlib>=3.7.0->-r requirements.txt (line 6))
+#8 6.401   Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+#8 6.440 Collecting packaging>=20.0 (from matplotlib>=3.7.0->-r requirements.txt (line 6))
+#8 6.464   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#8 6.728 Collecting pillow>=9 (from matplotlib>=3.7.0->-r requirements.txt (line 6))
+#8 6.753   Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#8 6.806 Collecting pyparsing>=3 (from matplotlib>=3.7.0->-r requirements.txt (line 6))
+#8 6.830   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#8 6.948 Collecting MarkupSafe>=2.0 (from jinja2>=3.1.0->-r requirements.txt (line 7))
+#8 6.973   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 7.022 Collecting typing_extensions>=4.4.0 (from resend>=2.0.0->-r requirements.txt (line 8))
+#8 7.050   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 7.274 Collecting charset-normalizer (from reportlab>=4.0->-r requirements.txt (line 9))
+#8 7.298   Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#8 7.351 Collecting idna<4,>=2.5 (from requests>=2.31.0->-r requirements.txt (line 12))
+#8 7.375   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#8 7.432 Collecting urllib3<3,>=1.26 (from requests>=2.31.0->-r requirements.txt (line 12))
+#8 7.458   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#8 7.515 Collecting certifi>=2023.5.7 (from requests>=2.31.0->-r requirements.txt (line 12))
+#8 7.540   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#8 7.590 Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.11.1->yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 7.614   Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+#8 7.802 Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 7.827   Downloading cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#8 7.860 Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance>=0.2.30->-r requirements.txt (line 4))
+#8 7.885   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#8 7.953 Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.0.0->-r requirements.txt (line 1))
+#8 7.978   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#8 8.011 Downloading pandas-3.1.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#8 8.163    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 82.8 MB/s  0:00:00
+#8 8.189 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#8 8.221 Downloading lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+#8 8.302    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 70.0 MB/s  0:00:00
+#8 8.331 Downloading yfinance-1.8.0-py3-none-any.whl (158 kB)
+#8 8.356 Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+#8 8.382 Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+#8 8.491    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 91.7 MB/s  0:00:00
+#8 8.518 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 8.548 Downloading resend-2.56.3-py3-none-any.whl (130 kB)
+#8 8.577 Downloading reportlab-5.1.3-py3-none-any.whl (2.0 MB)
+#8 8.598    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 150.3 MB/s  0:00:00
+#8 8.626 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#8 8.654 Downloading stripe-17.1.0-py3-none-any.whl (2.7 MB)
+#8 8.680    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 143.4 MB/s  0:00:00
+#8 8.707 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#8 8.733 Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+#8 8.762 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#8 8.790 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#8 8.819 Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+#8 8.848 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 8.877 Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+#8 8.913 Downloading curl_cffi-0.17.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (14.1 MB)
+#8 9.033    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.1/14.1 MB 122.0 MB/s  0:00:00
+#8 9.060 Downloading cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#8 9.090 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#8 9.119 Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+#8 9.175    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 126.9 MB/s  0:00:00
+#8 9.211 Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+#8 9.225    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 128.6 MB/s  0:00:00
+#8 9.253 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+#8 9.282 Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#8 9.418    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 120.7 MB/s  0:00:00
+#8 9.450 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#8 9.476 Downloading peewee-4.5.3-py3-none-any.whl (194 kB)
+#8 9.503 Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#8 9.563    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 119.9 MB/s  0:00:00
+#8 9.586 Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+#8 9.612 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#8 9.639 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#8 9.669 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#8 9.698 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#8 9.730 Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+#8 9.762 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 9.791 Downloading websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#8 9.820 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#8 9.850 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#8 9.877 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#8 10.57 Installing collected packages: pytz, websockets, urllib3, tzdata, typing_extensions, tabulate, soupsieve, python-multipart, pyparsing, pycparser, protobuf, platformdirs, pillow, peewee, packaging, numpy, MarkupSafe, lxml, kiwisolver, idna, fonttools, et-xmlfile, cycler, charset-normalizer, certifi, requests, reportlab, python-dateutil, openpyxl, jinja2, contourpy, cffi, beautifulsoup4, stripe, resend, pandas, matplotlib, curl_cffi, yfinance
+#8 29.10 
+#8 29.11 Successfully installed MarkupSafe-3.0.4 beautifulsoup4-4.15.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 contourpy-1.4.0 curl_cffi-0.17.0 cycler-0.12.1 et-xmlfile-2.0.0 fonttools-4.69.1 idna-3.21 jinja2-3.1.6 kiwisolver-1.5.1 lxml-6.2.1 matplotlib-3.11.2 numpy-2.5.5 openpyxl-3.1.5 packaging-26.4 pandas-3.1.2 peewee-4.5.3 pillow-13.0.0 platformdirs-4.14.9 protobuf-7.36.2 pycparser-3.12 pyparsing-3.3.3 python-dateutil-4.0.0 python-multipart-0.0.34 pytz-2026.6 reportlab-5.1.3 requests-2.34.2 resend-2.56.3 soupsieve-4.1.4 stripe-17.1.0 tabulate-0.10.0 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 yfinance-1.8.0
+#8 29.11 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 29.11 
+#8 29.11 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#8 29.11 [notice] To update, run: pip install --upgrade pip
+#8 DONE 30.8s
+
+#9 [portfolio 5/5] COPY src/ ./src/
+#9 DONE 0.1s
+
+#10 [portfolio] exporting to image
+#10 exporting layers
+#10 exporting layers 2.6s done
+#10 writing image sha256:d746c1e65208a3b030c23fad3005fc1817580d5eeb76534993ccb8988e6fbd2a done
+#10 naming to docker.io/library/revolut-edavki-converter-portfolio done
+#10 DONE 2.6s
+ Container revolut-edavki-converter-portfolio-1  Recreate
+ Container revolut-edavki-converter-portfolio-1  Recreated
+ Container revolut-edavki-converter-portfolio-1  Starting
+ Container revolut-edavki-converter-portfolio-1  Started
