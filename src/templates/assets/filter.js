@@ -1,10 +1,18 @@
 // --- Asset class filter state ---
 const perClass = D.per_class || {};
-const classKeys = D.available_classes || Object.keys(perClass);
+const _CLASS_ORDER = ['stock', 'cfd', 'crypto', 'savings', 'realestate'];
+const _reCanManage = !!(D.user && D.user.role && ['premium', 'admin', 'cofounder'].includes(D.user.role));
+const _reHasProps = !!(D.real_estate && D.real_estate.properties && D.real_estate.properties.length > 0);
+const classKeys = (function() {
+  const keys = new Set(D.available_classes || Object.keys(perClass));
+  // Real estate button is always offered to users who can manage properties (empty state + Add CTA),
+  // and whenever properties exist.
+  if (_reHasProps || _reCanManage) keys.add('realestate');
+  return _CLASS_ORDER.filter(k => keys.has(k)).concat([...keys].filter(k => !_CLASS_ORDER.includes(k)));
+})();
 const hasFilter = classKeys.length > 1;
-// These classes start inactive by default (different time horizon / skews the main chart)
-const defaultInactive = new Set(['realestate']);
-let activeClasses = new Set(classKeys.filter(k => !defaultInactive.has(k)));
+// "All" (default) selects every class, real estate included.
+let activeClasses = new Set(classKeys);
 const classLabels = {stock:t('class.stock'), cfd:t('class.cfd'), crypto:t('class.crypto'), savings:t('class.savings'), realestate:t('class.realestate')};
 
 // Keys included in the pre-computed "all" daily series (everything except realestate)
@@ -146,10 +154,7 @@ function _ensureClassData(classes) {
 }
 
 function buildCombinedSeries() {
-  const nonReActive = [...activeClasses].filter(k => k !== 'realestate');
-  const missingFromAll = [...allSeriesKeys].filter(k => !activeClasses.has(k));
-  const allActive = missingFromAll.length === 0 && !activeClasses.has('realestate');
-  if (!hasFilter || allActive) {
+  if (!hasFilter || isDefaultSelection()) {
     return {
       dates: D.daily_series.dates,
       value_eur: D.daily_series.value_eur.slice(),
@@ -233,7 +238,10 @@ function computePerfIndex(values, invested) {
 function isDefaultSelection() {
   if (!hasFilter) return true;
   const missingFromAll = [...allSeriesKeys].filter(k => !activeClasses.has(k));
-  return missingFromAll.length === 0 && !activeClasses.has('realestate');
+  // The pre-computed "all" series excludes real estate: once properties exist and
+  // real estate is selected, totals must be recombined from per-class series.
+  const reContributes = activeClasses.has('realestate') && !!perClass['realestate'];
+  return missingFromAll.length === 0 && !reContributes;
 }
 
 function getActiveSummary() {
@@ -352,7 +360,7 @@ function computeClientRiskMetrics(cs) {
 function getActiveGains() {
   if (isDefaultSelection()) return D.gains;
   if (activeClasses.size === 0) return {realized_eur:0, unrealized_eur:0, dividends_eur:0, fees_eur:0};
-  if (activeClasses.size === 1) { const pc = perClass[[...activeClasses][0]]; return pc ? pc.gains : D.gains; }
+  if (activeClasses.size === 1) { const pc = perClass[[...activeClasses][0]]; return pc ? pc.gains : {realized_eur:0, unrealized_eur:0, dividends_eur:0, fees_eur:0}; }
   let r = 0, u = 0, d = 0, f = 0;
   activeClasses.forEach(ac => { if (!perClass[ac]) return; const g = perClass[ac].gains; r += g.realized_eur; u += g.unrealized_eur; d += g.dividends_eur; f += g.fees_eur; });
   return {realized_eur:r, unrealized_eur:u, dividends_eur:d, fees_eur:f};
@@ -393,44 +401,67 @@ if (hasFilter) {
   const mobileTogglesEl = document.getElementById('mobileAssetToggles');
   if (pageFiltersEl) pageFiltersEl.style.display = '';
 
-  classKeys.forEach(ac => {
-    const isActive = activeClasses.has(ac);
-    const cls = 'toggle-btn toggle-' + ac + (isActive ? ' active' : '');
+  const _btns = {};      // ac -> [buttons]
+  const _allBtns = [];   // "All" buttons (sidebar + mobile)
 
+  function syncAll() {
+    const allOn = classKeys.every(k => activeClasses.has(k));
+    classKeys.forEach(k => (_btns[k] || []).forEach(b => b.classList.toggle('active', activeClasses.has(k))));
+    _allBtns.forEach(b => b.classList.toggle('active', allOn));
+  }
+
+  function makeAllBtn(container) {
+    if (!container) return;
+    const btn = document.createElement('div');
+    btn.className = 'toggle-all-btn';
+    btn.textContent = t('class.all');
+    btn.dataset.ac = 'all';
+    btn.setAttribute('role', 'button');
+    container.appendChild(btn);
+    _allBtns.push(btn);
+    btn.addEventListener('click', function() {
+      classKeys.forEach(k => activeClasses.add(k));
+      syncAll();
+      onFilterChange();
+    });
+  }
+  makeAllBtn(togglesEl);
+  makeAllBtn(mobileTogglesEl);
+
+  classKeys.forEach(ac => {
+    _btns[ac] = [];
     function makeBtn(container) {
       const btn = document.createElement('div');
-      btn.className = cls;
+      btn.className = 'toggle-btn toggle-' + ac;
       btn.textContent = classLabels[ac] || ac;
       btn.dataset.ac = ac;
       container.appendChild(btn);
+      _btns[ac].push(btn);
       return btn;
+    }
+
+    function handleClick() {
+      const allOn = classKeys.every(k => activeClasses.has(k));
+      if (allOn) {
+        // From "All", a class button isolates that class.
+        activeClasses = new Set([ac]);
+      } else if (activeClasses.has(ac)) {
+        if (activeClasses.size <= 1) return;
+        activeClasses.delete(ac);
+      } else {
+        activeClasses.add(ac);
+      }
+      syncAll();
+      onFilterChange();
     }
 
     const sidebarBtn = makeBtn(togglesEl);
     const mobileBtn  = mobileTogglesEl ? makeBtn(mobileTogglesEl) : null;
-
-    function syncBtns(active) {
-      sidebarBtn.classList.toggle('active', active);
-      if (mobileBtn) mobileBtn.classList.toggle('active', active);
-    }
-
-    function handleClick() {
-      if (activeClasses.has(ac)) {
-        if (activeClasses.size <= 1) return;
-        activeClasses.delete(ac);
-        syncBtns(false);
-      } else {
-        activeClasses.add(ac);
-        syncBtns(true);
-      }
-      onFilterChange();
-    }
-
     sidebarBtn.addEventListener('click', handleClick);
     if (mobileBtn) mobileBtn.addEventListener('click', handleClick);
   });
+  syncAll();
 }
-
 
 function _applyFilterChange() {
   ds = buildCombinedSeries();

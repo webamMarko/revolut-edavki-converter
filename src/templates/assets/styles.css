@@ -581,6 +581,13 @@ body {
 .toggle-btn.active { opacity: 1; }
 .toggle-btn:not(.active) { opacity: 0.28; filter: grayscale(0.6); }
 .toggle-btn:hover { opacity: 0.8; }
+.toggle-all-btn {
+  padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.7rem; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border); color: var(--text); background: transparent;
+  user-select: none; -webkit-user-select: none;
+}
+.toggle-all-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.toggle-all-btn:not(.active):hover { border-color: var(--accent); }
 
 .toggle-stock     { background: rgba(96,165,250,0.12);  color: var(--stock-color);   border-color: rgba(96,165,250,0.25); }
 .toggle-cfd       { background: rgba(245,158,11,0.12);  color: var(--cfd-color);     border-color: rgba(245,158,11,0.25); }

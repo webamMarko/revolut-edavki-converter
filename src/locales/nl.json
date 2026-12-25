@@ -16,6 +16,7 @@
   "class.crypto": "Crypto",
   "class.savings": "Sparen",
   "class.realestate": "Vastgoed",
+  "class.all": "Alle",
   "summary.portfolio_value": "Portfoliowaarde",
   "summary.total_invested": "Totaal geïnvesteerd",
   "summary.absolute_gain": "Absoluut rendement",

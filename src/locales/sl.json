@@ -16,6 +16,7 @@
   "class.crypto": "Kripto",
   "class.savings": "Varčevanja",
   "class.realestate": "Nepremičnine",
+  "class.all": "Vse",
   "summary.portfolio_value": "Vrednost portfelja",
   "summary.total_invested": "Skupaj vloženo",
   "summary.absolute_gain": "Absolutni dobiček",

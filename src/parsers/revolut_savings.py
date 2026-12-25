@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import csv
+import logging
 import re
 
 import pandas as pd
 
 from .base import CsvAdapter, ParsedTrade
 from .utils import _parse_crypto_date
+
+logger = logging.getLogger(__name__)
 
 
 def _parse_savings_amount(value) -> float | None:
@@ -36,96 +40,113 @@ class RevolutSavingsAdapter(CsvAdapter):
         return bool(df["Description"].str.contains("Class", na=False).any())
 
     def parse(self, file_path: str) -> list[ParsedTrade]:
-        df = pd.read_csv(file_path)
-        trades = []
-        for _, row in df.iterrows():
-            parsed = self._parse_row(row)
-            if parsed is not None:
-                trades.append(parsed)
+        """Parse a (possibly multi-section) savings statement.
+
+        Revolut concatenates one section per currency class (USD/GBP/EUR),
+        each with its own header row, and the column set differs per section
+        (the EUR section has no ``FX Rate`` column; newer exports may contain
+        only an EUR section). Columns are therefore resolved *by header name per
+        section*, never by position.
+        """
+        trades: list[ParsedTrade] = []
+        header: list[str] | None = None
+        with open(file_path, newline="", encoding="utf-8-sig") as fh:
+            for cells in csv.reader(fh):
+                if not cells or not any(c.strip() for c in cells):
+                    continue
+                if cells[0].strip().lower() == "date":
+                    header = [c.strip().lower() for c in cells]
+                    continue
+                if header is None:
+                    continue
+                parsed = self._parse_row(self._row_dict(header, cells))
+                if parsed is not None:
+                    trades.append(parsed)
         return trades
 
+    # Header layout of a headerless EUR section row (Date, Description, Value, EUR,
+    # Price per share, Quantity of shares) -- used only when a row is shorter than
+    # its header, i.e. section header was missing.
+    _EUR_SHORT_LAYOUT = ["date", "description", "value, eur", "price per share", "quantity of shares"]
+
+    @classmethod
+    def _row_dict(cls, header: list[str], cells: list[str]) -> dict[str, str]:
+        if len(cells) < len(header) and len(cells) == len(cls._EUR_SHORT_LAYOUT):
+            header = cls._EUR_SHORT_LAYOUT
+        return {h: (cells[i].strip() if i < len(cells) else "") for i, h in enumerate(header)}
+
+    # Ordered; matched case-insensitively as prefixes of the description.
     _TYPE_PATTERNS = [
-        ("BUY", "BUY"),
-        ("SELL", "SELL"),
-        ("Interest Reinvested", "INTEREST REINVESTED"),
-        ("Interest WITHDRAWN", "INTEREST WITHDRAWN"),
-        ("Interest PAID", "INTEREST PAID"),
-        ("Service Fee Charged", "SERVICE FEE"),
+        ("buy", "BUY"),
+        ("sell", "SELL"),
+        ("interest reinvested", "INTEREST REINVESTED"),
+        ("interest withdrawn", "INTEREST WITHDRAWN"),
+        ("interest paid", "INTEREST PAID"),
+        ("interest earned", "INTEREST PAID"),
+        ("service fee", "SERVICE FEE"),
     ]
 
-    def _parse_row(self, row) -> ParsedTrade | None:
-        date_str = row.get("Date", "")
-        if pd.isna(date_str) or not date_str or date_str == "Date":
-            return None  # skip re-header rows
+    @staticmethod
+    def _local_value_col(row: dict[str, str]) -> tuple[str | None, str | None]:
+        """Return (currency, header-name) of the non-EUR ``Value, XXX`` column."""
+        for name in row:
+            m = re.fullmatch(r"value,\s*([a-z]{3})", name)
+            if m and m.group(1) != "eur":
+                return m.group(1).upper(), name
+        return None, None
 
+    def _parse_row(self, row: dict[str, str]) -> ParsedTrade | None:
+        date_str = row.get("date", "")
+        if not date_str:
+            return None
         date = _parse_crypto_date(date_str)  # same date format as crypto
         if not date:
             return None
 
-        desc = str(row.get("Description", ""))
+        desc = row.get("description", "")
         if not desc:
             return None
+        desc_l = desc.lower()
 
-        # Determine currency class from description
-        if " EUR " in desc or desc.endswith(" EUR"):
-            currency = "EUR"
-        elif " GBP " in desc or desc.endswith(" GBP"):
-            currency = "GBP"
-        else:
-            currency = "USD"
-
-        # Extract type
         tx_type = None
         for pattern, mapped in self._TYPE_PATTERNS:
-            if desc.startswith(pattern):
+            if desc_l.startswith(pattern):
                 tx_type = mapped
                 break
         if not tx_type:
+            logger.warning("revolut_savings: unrecognised row type, skipping: %r", desc)
             return None
 
-        # Extract ISIN from description
-        isin_match = re.search(r'(IE\w+)', desc)
+        local_ccy, local_col = self._local_value_col(row)
+        currency = local_ccy
+        if currency is None:
+            if re.search(r"\bgbp\b", desc_l):
+                currency = "GBP"
+            elif re.search(r"\busd\b", desc_l):
+                currency = "USD"
+            else:
+                currency = "EUR"
+
+        isin_match = re.search(r"\b(IE\w+)\b", desc)
         ticker = isin_match.group(1) if isin_match else currency
 
-        # Parse values based on currency class
-        raw_val_usd = row.get("Value, USD")
-        raw_val_eur = row.get("Value, EUR")
-        raw_fx = row.get("FX Rate")
-        raw_qty = row.get("Quantity of shares")
+        value_eur = _parse_savings_amount(row.get("value, eur"))
+        local_val = _parse_savings_amount(row.get(local_col)) if local_col else None
+        fx = _parse_savings_amount(row.get("fx rate"))
+        if value_eur is None and local_val is not None:
+            value_eur = local_val * (fx or 1.0) if currency != "EUR" else local_val
+        qty = _parse_savings_amount(row.get("quantity of shares"))
+        pps = _parse_savings_amount(row.get("price per share"))
 
-        if currency == "EUR":
-            # EUR section: positional columns are shifted
-            value_eur = _parse_savings_amount(raw_val_usd)
-            qty = _parse_savings_amount(raw_fx)
-            fx_rate = 1.0
-        elif currency == "GBP":
-            value_eur = _parse_savings_amount(raw_val_eur)
-            qty = _parse_savings_amount(raw_qty)
-            gbp_val = _parse_savings_amount(raw_val_usd)
-            fx_rate = (
-                abs(value_eur / gbp_val)
-                if gbp_val and gbp_val != 0 and value_eur
-                else _parse_savings_amount(raw_fx) or 1.0
-            )
-        else:
-            # USD section: standard columns
-            value_eur = _parse_savings_amount(raw_val_eur)
-            qty = _parse_savings_amount(raw_qty)
-            fx_rate = _parse_savings_amount(raw_fx) or 1.0
-
-        # Fallbacks
-        if value_eur is None and currency == "EUR":
-            value_eur = _parse_savings_amount(raw_val_usd)
-        if value_eur is None and currency == "USD":
-            usd_val = _parse_savings_amount(raw_val_usd)
-            if usd_val is not None and fx_rate:
-                value_eur = usd_val * fx_rate
-
-        abs_qty = abs(qty) if qty else None
         abs_value = abs(value_eur) if value_eur else None
+        abs_qty = abs(qty) if qty else None
+        # Money-market units trade at ~1.00 in fund currency; derive qty if absent.
+        if abs_qty is None and tx_type in ("BUY", "SELL"):
+            ref = abs(local_val) if local_val else abs_value
+            if ref:
+                abs_qty = ref / pps if pps else ref
 
-        # Price per share in EUR
-        if abs_qty and abs_value and abs_qty > 0:
+        if abs_qty and abs_value:
             pps_eur = abs_value / abs_qty
         else:
             pps_eur = 1.0

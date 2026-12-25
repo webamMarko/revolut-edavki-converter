@@ -26,10 +26,15 @@ def query_real_estate(conn: sqlite3.Connection, prices_conn: sqlite3.Connection 
     _pconn = prices_conn if prices_conn is not None else conn
     try:
         if portfolio_id:
-            props_raw = conn.execute("SELECT * FROM real_estate_properties WHERE portfolio_id = ? ORDER BY purchase_date",
-                                     (portfolio_id,)).fetchall()
+            props_raw = conn.execute(
+                "SELECT * FROM real_estate_properties WHERE portfolio_id = ? "
+                "AND (status != 'deleted' OR status IS NULL) AND deleted_at IS NULL "
+                "ORDER BY purchase_date", (portfolio_id,)).fetchall()
         else:
-            props_raw = conn.execute("SELECT * FROM real_estate_properties ORDER BY purchase_date").fetchall()
+            props_raw = conn.execute(
+                "SELECT * FROM real_estate_properties "
+                "WHERE (status != 'deleted' OR status IS NULL) AND deleted_at IS NULL "
+                "ORDER BY purchase_date").fetchall()
     except Exception:
         return {}
     if not props_raw:
@@ -45,6 +50,13 @@ def query_real_estate(conn: sqlite3.Connection, prices_conn: sqlite3.Connection 
         ).fetchone()
         p_dict["estimated_value_eur"] = val_row[0] if val_row else None
         p_dict["estimated_date"] = val_row[1] if val_row else None
+        # A manually entered current market value wins when it is at least as recent
+        # as the latest ETN valuation (or when there is no ETN valuation at all).
+        cmv = p_dict.get("current_market_value")
+        cmv_date = p_dict.get("current_market_value_date") or ""
+        if cmv and (val_row is None or cmv_date >= (val_row[1] or "")):
+            p_dict["estimated_value_eur"] = cmv
+            p_dict["estimated_date"] = cmv_date or None
         props.append(p_dict)
 
     if not props:

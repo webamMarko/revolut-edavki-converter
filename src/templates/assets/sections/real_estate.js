@@ -17,6 +17,25 @@ try {
     // Secondary metrics: PURCHASE TOTAL and ETN ESTIMATE (hidden by default)
     scopedFind(null, 'reCardsSecondary').innerHTML = createSecondaryMetrics(RE.total_purchase_eur, RE.total_estimated_eur);
 
+    // Per-property cards: current value, purchase value, gain (always visible)
+    (function renderPropertyCards() {
+      var wrap = scopedFind(null, 'rePropertyCards');
+      if (!wrap) return;
+      var esc = function(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+      wrap.innerHTML = '<div class="card-grid">' + RE.properties.map(function(p) {
+        var current = p.estimated_value_eur != null ? p.estimated_value_eur : p.purchase_price_eur;
+        return '<div class="metric-card re-property-card" data-ticker="' + esc(p.ticker) + '">' +
+          '<div class="label">' + esc(p.name || p.ticker) + '</div>' +
+          '<div class="value">' + fmtEur(current) + '</div>' +
+          '<div class="sub">Current value</div>' +
+          '<div class="sub">Purchase: ' + fmtEur(p.purchase_price_eur) + '</div>' +
+          '<div class="sub ' + cls(p.unrealized_gain_eur) + '">Gain: ' + signCcy(p.unrealized_gain_eur) +
+            ' (' + sign(p.unrealized_gain_pct) + '%)</div>' +
+          '</div>';
+      }).join('') + '</div>';
+    })();
+
     // Show all metrics toggle
     (function initMetricsToggle() {
       var toggleWrap = scopedFind(null, 'reMetricsToggle');
@@ -165,6 +184,16 @@ try {
   } else if (D.user && D.user.role && ['premium', 'admin', 'cofounder'].includes(D.user.role)) {
     // RealEstateEmptyState — no properties yet (premium/admin/cofounder only)
     scopedFind(null, 'realEstateSection').style.display = '';
+    // No properties: hide chart / table / metric scaffolding so no zero placeholders show
+    ['reCards', 'reCardsSecondary', 'reMetricsToggle', 'rePropertyCards', 'reTimeRange'].forEach(function(role) {
+      var el = scopedFind(null, role);
+      if (el) el.style.display = 'none';
+    });
+    var reSection = scopedFind(null, 'realEstateSection');
+    ['.chart-wrap', '.property-details-accordion'].forEach(function(sel) {
+      var el = reSection.querySelector(sel);
+      if (el) el.style.display = 'none';
+    });
     var emptyEl = scopedFind(null, 'reEmptyState');
     if (emptyEl) {
       var addPropertyUrl = (RE && RE.add_property_url) || '/properties/new';
