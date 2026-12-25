@@ -1,0 +1,21 @@
+=== Docker Deployment Log ===
+Date: 2026-12-05
+Task: SAA-1154 - Docker Deployment & Network Access Verification
+
+revolut-edavki-converter-portfolio-1  | Server running at http://0.0.0.0:8081
+revolut-edavki-converter-portfolio-1  | Press Ctrl+C to stop.
+
+=== Docker Status ===
+NAME                                   IMAGE                                COMMAND                  SERVICE             CREATED             STATUS              PORTS
+revolut-edavki-converter-portfolio-1   revolut-edavki-converter-portfolio   "python -m src.cli w…"   portfolio           52 seconds ago      Up 41 seconds       0.0.0.0:8081->8081/tcp, :::8081->8081/tcp
+
+=== Docker Images ===
+revolut-edavki-converter-portfolio                latest        d746c1e65208   54 seconds ago   480MB
+
+=== Network Tests ===
+HTTP Status Test:
+HTTP Status: 200
+
+Server IPs:
+192.168.4.213 172.17.0.1 172.30.32.1 172.26.0.1 172.28.0.1 172.19.0.1 172.20.0.1 fdb6:9e28:d7e:4fc4:c61f:4a58:f917:8dca fdea:e111:ce6b:0:7bf5:42d5:706:c4cb fd0c:ac1e:2100::1 
+

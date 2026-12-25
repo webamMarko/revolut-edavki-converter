@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/home/homeassistant/ai-development/revolut-edavki-converter/scripts/paperclip-issue-update.sh:*)",
+      "Bash(/home/homeassistant/ai-development/revolut-edavki-converter/scripts/paperclip:*)",
+      "Bash(curl:*)",
+      "Bash(env)",
+      "Bash(env:*)"
+    ],
+    "additionalDirectories": [
+      "/home/homeassistant/.paperclip/instances/default/companies/5ef91d9e-acc8-4a2a-94b4-610ee702492e",
+      "/home/homeassistant/.paperclip/instances/default/companies/5ef91d9e-acc8-4a2a-94b4-610ee702492e/acp-engine/agents/7a54e979-7452-474e-ac47-a3bd0b29f764",
+      "/home/homeassistant/.paperclip/instances/default/companies/5ef91d9e-acc8-4a2a-94b4-610ee702492e/acp-engine/agents/ce166768-111c-48ba-828c-008a9227ceaf",
+      "/home/homeassistant/.paperclip/instances/default/workspaces/7a54e979-7452-474e-ac47-a3bd0b29f764",
+      "/home/homeassistant/.paperclip/instances/default/workspaces/ce166768-111c-48ba-828c-008a9227ceaf"
+    ],
+    "defaultMode": "default"
+  }
+}
